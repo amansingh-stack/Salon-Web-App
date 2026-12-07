@@ -1,39 +1,85 @@
 'use client';
 
-import { useState } from "react";
+import { useForm, Controller } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { type Register, registerSchema } from "@/schemas/auth/register.schema";
 
+// UI Elements
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
-import { InputBase, TextField } from "@/components/base/input/input";
-import { Label } from "@/components/base/input/label";
-import { SocialButton } from "@/components/base/buttons/social-button";
-import { Checkbox } from "@/components/base/checkbox/checkbox";
+import { registerUser } from "@/lib/auth-service/register";
 
-export default function RegisternForm() {
-    const [password, setPassword] = useState("");
+export default function RegisterForm() {
+    const {
+        control,
+        handleSubmit,
+    } = useForm<Register>({
+        resolver: zodResolver(registerSchema),
+        mode: "onTouched",
+        defaultValues: {
+            fullName: "",
+            email: "",
+            password: "",
+        },
+    });
 
-    return <>
-        <form action="" className="relative flex flex-col gap-6">
-            <div className="flex flex-col gap-5">
-                <Input isRequired label="Email" placeholder="Enter your email" size="lg" />
-                <TextField isRequired minLength={8} name="password" autoComplete="new-password" onChange={setPassword} size="lg">
-                    <Label>Password</Label>
-                    <InputBase type="password" placeholder="••••••••••••" />
-                </TextField>
-            </div>
+    const onSubmit = async (data: Register) => {
+        try {
+            const response = await registerUser(data);
+        } catch (error) {
+            // setFormError("An unexpected network error occurred. Please try again.")
+            console.error('Registration failed:', error);
+        }
+    }
 
-            <div className="flex items-center">
-                <Checkbox label="Remember for 30 days" size="sm" />
-                <Button href="https://www.untitledui.com/" color="link-color" size="xs" className="ml-auto">Forgot password</Button>
-            </div>
+    return <form noValidate onSubmit={handleSubmit(onSubmit)} className="relative flex flex-col gap-6">
+        <div className="flex flex-col gap-5">
 
-            <div className="flex flex-col gap-4">
-                <Button color="primary" size="lg" type="submit">Sign in</Button>
-                <SocialButton social="google" theme="brand">
-                    Sign in with Google
-                </SocialButton>
-            </div>
+            <Controller name="fullName" control={control} render={({ field, fieldState: { invalid, error } }) => (
+                <Input
+                    {...field}
+                    isRequired
+                    label="Name"
+                    placeholder="Enter your name"
+                    isInvalid={invalid}
+                    hint={error?.message}
+                    size="lg"
+                />
+            )} />
 
-        </form>
-    </>
+            <Controller name="email" control={control} render={({ field, fieldState: { invalid, error } }) => (
+                <Input
+                    {...field}
+                    isRequired
+                    type="email"
+                    label="Email"
+                    placeholder="Enter your email"
+                    isInvalid={invalid}
+                    hint={error?.message}
+                    size="lg"
+                />
+            )} />
+
+            <Controller name="password" control={control} render={({ field, fieldState: { invalid, error } }) => (
+                <Input
+                    {...field}
+                    isRequired
+                    validationBehavior="aria"
+                    type="password"
+                    autoComplete="new-password"
+                    label="Password"
+                    placeholder="••••••••••••"
+                    isInvalid={invalid}
+                    hint={error?.message}
+                    size="lg"
+                />
+            )} />
+        </div>
+
+        <div className="flex flex-col gap-4">
+            <Button color="primary" size="lg" type="submit">Register</Button>
+        </div>
+
+    </form >
+
 }

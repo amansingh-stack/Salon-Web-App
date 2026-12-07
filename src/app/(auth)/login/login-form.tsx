@@ -6,7 +6,6 @@ import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
 import { InputBase, TextField } from "@/components/base/input/input";
 import { Label } from "@/components/base/input/label";
-import { SocialButton } from "@/components/base/buttons/social-button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 
 export default function LoginForm() {
@@ -29,9 +28,6 @@ export default function LoginForm() {
 
             <div className="flex flex-col gap-4">
                 <Button color="primary" size="lg" type="submit">Sign in</Button>
-                <SocialButton social="google" theme="brand">
-                    Sign in with Google
-                </SocialButton>
             </div>
 
         </form>
