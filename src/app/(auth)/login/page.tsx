@@ -1,12 +1,16 @@
 import Image from 'next/image';
-import { Button } from "@/components/base/buttons/button";
-import SiteLogo from '@/components/extra/site-logo';
-import AuthFooter from '@/components/extra/auth-footer';
 import { ROUTES } from '@/constants/routes';
 import LoginForm from './login-form';
 
-export default function Login() {
-    return (<>
+
+// UI Elements
+import AuthFooter from '@/components/extra/auth-footer';
+import SiteLogo from '@/components/extra/site-logo';
+import { Button } from "@/components/base/buttons/button";
+
+
+export default function RegisterPage() {
+    return (
         <section className="grid min-h-screen grid-cols-1 overflow-hidden bg-primary lg:grid-cols-2">
             <div className="flex flex-col bg-primary">
                 <div className="flex flex-1 justify-center px-4 py-12 items-center md:px-8">
@@ -22,7 +26,7 @@ export default function Login() {
 
                         <div className="flex justify-center gap-1 text-center">
                             <span className="text-sm text-tertiary">Don't have an account?</span>
-                            <Button href={routes.register} color="link-color" size="xs">Sign up</Button>
+                            <Button href={ROUTES.REGISTER} color="link-color" size="xs">Sign up</Button>
                         </div>
                     </div>
                 </div>
@@ -31,10 +35,13 @@ export default function Login() {
             <div className="relative overflow-hidden max-lg:hidden rounded-l-[80px]">
                 <Image
                     src="/login-banner.webp"
-                    fill={true} loading="lazy"
-                    alt="Picture of the author"
+                    fill
+                    priority
+                    sizes="70vw"
+                    className="object-cover"
+                    alt="Salon interior"
                 />
             </div>
         </section>
-    </>);
+    );
 }

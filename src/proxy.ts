@@ -13,7 +13,7 @@ export async function proxy(request: NextRequest) {
     });
 
     if (!session) {
-        return NextResponse.redirect(new URL(ROUTES.REGISTER, request.url));
+        return NextResponse.redirect(new URL(ROUTES.LOGIN, request.url));
     }
 
     return NextResponse.next();

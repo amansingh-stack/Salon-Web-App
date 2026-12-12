@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from "react";
 import { useForm, Controller } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { type Register, registerSchema } from "@/schemas/auth/register.schema";
@@ -10,7 +11,6 @@ import { ROUTES } from "@/constants/routes";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
 import { registerUser } from "@/lib/auth-service/register";
-import { useState } from "react";
 
 export default function RegisterForm() {
 
@@ -36,7 +36,7 @@ export default function RegisterForm() {
         try {
             const response = await registerUser(data);
             if (response?.error) {
-                setFormError(response?.error?.message);
+                setFormError(response?.error?.message ?? "Something went wrong");
                 return;
             }
             router.push(ROUTES.PRIVATE.DASHBOARD);
